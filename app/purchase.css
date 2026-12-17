@@ -15,47 +15,54 @@
   transition: background .2s;
 }
 .solid:not(:disabled):hover { background: var(--accent); }
-.purchase { border-top: 1px solid var(--rule); padding-top: 12px; }
-.purchase fieldset { min-width: 0; margin: 0 0 18px; padding: 0; border: none; }
-.purchase .between { font-size: 14px; }
+.purchase { font-size: 14px; }
 .purchase .warning { color: var(--accent); margin: 8px 0 0; }
-.sizes, .buy, .qty, .delivery, .added, .variant, .quickInfo {
+.sizes, .buy, .qty, .delivery, .added, .variant, .quickInfo, .options, .inCart {
   display: flex;
   align-items: center;
 }
-.sizes { gap: 8px; margin-top: 6px; }
-.sizes label {
-  position: relative;
+.options, .buy { gap: 10px; }
+.options button, .oneSize {
   flex: 1;
-  border: 1px solid #aba69d;
-  line-height: 46px;
-  text-align: center;
+  gap: 8px;
+  padding-inline: 14px;
+  min-height: 44px;
+  border: 1px solid #b7afa4;
   font-size: 14px;
-  cursor: pointer;
+  font-weight: 550;
 }
-.sizes input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  margin: 0;
-  height: 100%;
-  cursor: pointer;
+.oneSize { display: flex; align-items: center; color: var(--muted); }
+.options button svg:last-child { margin-left: auto; transition: transform .2s ease; }
+.options button[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.options button:is(:hover, [aria-expanded=true]), .sizes button:hover { border-color: var(--ink); }
+.sizePicker, .fabricWeight { background: var(--soft); padding: 12px; margin-top: 8px; animation: menuIn .18s ease-out; }
+.sizes { gap: 6px; }
+.sizes button {
+  flex: 1;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  min-height: 40px;
+  font-size: 13px;
 }
-.sizes label:hover { background: var(--soft); }
-.sizes label:has(:checked) { background: var(--ink); border-color: var(--ink); color: white; }
-.sizes label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.guide { font-size: 13px; padding: 12px; background: var(--soft); margin-block: 8px 16px; }
-.guide p { margin: 0 0 8px; }
+.sizes button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white; }
+.purchase .guide { font-size: 13px; border: 0; padding: 0; margin-top: 10px; }
+.guide summary { width: fit-content; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.guide summary::marker { content: ""; }
+.guide[open] summary { margin-bottom: 8px; }
+.guide p, .fabricWeight p { margin: 0 0 8px; }
 .guide > div { display: flex; justify-content: space-around; gap: 4px; text-align: center; }
 .guide b { display: block; }
-.qty { border: 1px solid #b7afa4; width: fit-content; }
+.fabricWeight { font-size: 13px; }
+.fabricWeight small { color: var(--muted); font-size: 12px; }
+.inCart:not(:empty) { gap: 6px; margin-top: 12px; font-size: 13px; color: #415039; }
+.qty { border: 1px solid #b7afa4; width: fit-content; flex-shrink: 0; }
 .qty button { width: 44px; }
 .qty output { font-size: 14px; text-align: center; min-width: 24px; font-variant-numeric: tabular-nums; }
-.buy { gap: 10px; margin-top: 18px; }
-.buy .solid { justify-content: space-between; margin: 0; font-size: 13px; }
-.buy .solid span:last-child { letter-spacing: .02em; }
-.buy .save { border: 1px solid #b7afa4; width: 54px; flex-shrink: 0; height: 54px; }
-.delivery { gap: 10px; font-size: 13px; margin-block: 18px 24px; color: var(--muted); }
+.buy { margin-top: 12px; }
+.buy .solid { margin: 0; min-height: 48px; padding: 10px 12px; gap: 6px; font-size: 13px; letter-spacing: .06em; flex-wrap: wrap; }
+.buy .solid span { letter-spacing: 0; }
+.buy .qty button { min-height: 46px; }
+.delivery { gap: 10px; font-size: 13px; margin-block: 16px 22px; color: var(--muted); }
 .line {
   padding-block: 20px;
   border-top: 1px solid var(--rule);
@@ -69,7 +76,7 @@
 .line .between { align-items: baseline; }
 .variant { gap: 12px; min-height: 44px; font-size: 13px; color: var(--muted); }
 .line .lineControls { align-items: center; justify-content: start; gap: 10px; }
-.lineControls .save { margin-left: auto; }
+.lineControls .underline { margin-left: auto; }
 .lineControls .qty button { width: 40px; }
 .lineControls .qty { background: var(--paper); }
 .undo { padding: 6px 14px; background: var(--soft); font-size: 13px; }
@@ -133,7 +140,8 @@ html:has(.drawer[open]) { overflow: hidden; }
   .line, .drawer .line, aside .line { grid-template-columns: 56px 1fr; gap: 8px; font-size: 13px; }
   .line .lineControls { flex-wrap: wrap; }
   .lineControls .qty button { width: 31px; }
-  .lineControls .save { width: 35px; }
+  .options button { padding-inline: 10px; font-size: 13px; gap: 5px; }
+  .buy .qty button { width: 34px; }
   .line .underline { font-size: 12px; }
   .buy { gap: 6px; }
   .buy .solid { gap: 6px; padding-inline: 10px; }

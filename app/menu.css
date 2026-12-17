@@ -1,0 +1,131 @@
+/* The main links navigate directly. The adjoining toggles disclose the same
+   taxonomy for keyboard and touch users, including in the mobile menu. */
+.categories {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: clamp(20px, 2.3vw, 44px);
+  font-size: 13px;
+  font-weight: 530;
+}
+.menuAccount { display: none; }
+.navLabel, .navLabel > a, .menuAll, .menuFeatures a > span:last-child {
+  display: flex;
+  align-items: center;
+}
+.navLabel { position: relative; }
+.navLabel a { min-height: 44px; }
+.navLabel button { width: 23px; margin-right: -6px; }
+.navLabel button svg { transition: transform .2s; }
+.navLabel button[aria-expanded=true] svg { transform: rotate(180deg); }
+.navLabel::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .23s;
+  pointer-events: none;
+}
+.navLabel:is(:hover, :has([aria-current]), :has([aria-expanded=true]))::after { transform: none; }
+.mega {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 14px 24px #16120f10;
+  max-height: calc(100dvh - var(--bar));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: menuIn .2s ease-out;
+}
+.megaInner {
+  width: min(100%, 1550px);
+  margin-inline: auto;
+  padding: clamp(24px, 2.7vw, 42px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.16fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 58px);
+}
+.menuLinks { display: flex; flex-direction: column; align-items: start; }
+.menuGroups { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 18px; }
+.menuGroup { display: flex; flex-direction: column; align-items: start; }
+.menuGroup h2, .menuAll {
+  font-size: 11px;
+  line-height: 1.55;
+  font-weight: 670;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.menuGroup h2 { margin: 2px 0 14px; }
+.menuGroup a {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  min-height: 36px;
+  font-weight: 460;
+  font-size: clamp(13px, 1vw, 15px);
+}
+.menuGroup a:is(:hover, :focus-visible), .menuAll:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.menuAll { gap: 13px; min-height: 44px; margin-top: 22px; }
+.menuFeatures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 26px); }
+.menuFeatures .art { aspect-ratio: 1 / 1.04; }
+.menuFeatures a > span:last-child {
+  justify-content: space-between;
+  padding-top: 10px;
+  font-size: 13px;
+}
+@media (hover: hover) {
+  .menuFeatures a:hover .artFrame, .brandDirectory a:hover .artFrame { transform: scale(1.035); }
+}
+@media (max-width: 1000px) {
+  .categories { gap: 18px; }
+  .menuGroups { gap: 12px; }
+  .menuFeatures .art { aspect-ratio: 3 / 4; }
+  .menuFeatures a > span:last-child { font-size: 12px; }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  .navLabel > * { min-height: 40px; }
+}
+@media (max-width: 767px), (max-width: 960px) and (max-height: 535px) {
+  .categories { display: none; }
+  .categories[data-open=true] {
+    display: flex;
+    justify-self: stretch;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 var(--gutter);
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    box-shadow: 0 10px 20px #2415110d;
+    font-size: 15px;
+    animation: menuIn .2s ease-out;
+  }
+  .menuAccount, .navItem { flex-shrink: 0; }
+  .menuAccount { display: flex; align-items: center; gap: 10px; font-size: 13px; min-height: 50px; }
+  .navItem { border-top: 1px solid var(--rule); }
+  .navLabel::after, .menuFeatures { display: none; }
+  .navLabel > a { flex: 1; min-height: clamp(46px, 8svh, 54px); }
+  .navLabel button { margin-right: -11px; width: 44px; }
+  .navLabel button svg { width: 18px; height: 18px; }
+  .categories :focus-visible { outline-offset: -2px; }
+  .categories a[aria-current] { color: var(--accent); font-weight: 700; }
+  .mega { position: static; max-height: none; overflow: visible; box-shadow: none; border: 0; }
+  .megaInner { display: block; padding: 6px 0 12px; }
+  .menuGroups { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .menuGroup h2 { margin: 2px 0 5px; }
+  .menuGroup a { min-height: 40px; width: 100%; font-size: 14px; }
+  .menuAll { margin-top: 10px; }
+}

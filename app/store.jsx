@@ -6,18 +6,19 @@ import { addItems } from "./commerce.mjs";
 
 const Context = createContext(null);
 export const useStore = () => useContext(Context);
-const empty = { bag: [], wishlist: [], orders: [], profile: {} };
+const empty = { bag: [], orders: [], profile: {} };
 
 function restore() {
   const raw = localStorage.getItem("openloop-store");
   const saved = raw ? JSON.parse(raw) : { ...empty, bag: JSON.parse(localStorage.getItem("openloop-bag") || "[]") };
   return {
-    ...empty,
-    ...saved,
-    bag: saved.bag
-      .filter((p) => find(p.image)?.sizes.includes(p.size))
+    profile: saved.profile ?? {},
+    orders: saved.orders ?? [],
+    // Preserve existing preferences while the rating feature is hidden.
+    ...(saved.ratings && { ratings: saved.ratings }),
+    bag: (saved.bag ?? [])
+      .filter((p) => find(p?.image)?.sizes.includes(p.size))
       .map((p) => ({ ...find(p.image), size: p.size })),
-    wishlist: saved.wishlist.filter(find),
   };
 }
 

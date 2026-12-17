@@ -5,12 +5,15 @@ const keywords = {
   dress: "red occasion evening dresses",
   linen: "green summer shirts",
   crescent: "handbag purse brown accessory bags",
-  blazer: "jacket tailoring beige neutral",
+  blazer: "jacket outerwear tailoring beige neutral",
+  trousers: "pants slacks unisex men women",
+  chore: "outerwear workwear blue",
+  poplin: "cotton blouse",
 };
 
 export function matches(product, query) {
   const words = query.toLowerCase().replace(/[’\x27]s\b/g, "").trim().split(/\s+/).filter(Boolean);
-  const text = [product.name, product.color, product.category, product.description, keywords[product.image]]
+  const text = [product.name, product.brand, product.type, product.color, product.category, product.description, keywords[product.image]]
     .join(" ").toLowerCase();
   const terms = text.split(/[^a-z0-9]+/);
   return words.every((word) =>
@@ -20,7 +23,8 @@ export function matches(product, query) {
 
 export function listProducts(products, { category, size, sort, query = "" } = {}) {
   const list = products.filter((item) =>
-    (!category || item.category === category) &&
+    (!category || item.category === category ||
+      (item.category === "Unisex" && ["Men", "Women"].includes(category))) &&
     (!size || item.sizes.includes(size)) &&
     matches(item, query),
   );

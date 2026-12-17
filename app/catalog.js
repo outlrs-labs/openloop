@@ -1,107 +1,168 @@
-export const looks = [
+export const money = (price) => "₹" + price.toLocaleString("en-IN");
+export const sizes = ["XS", "S", "M", "L", "XL"];
+
+// Sample labels and catalogue data for the storefront preview.
+export const brands = [
+  { name: "Alder Row", slug: "alder-row", cover: "leather", line: "Tailoring, leather and structured shapes." },
+  { name: "Nila Studio", slug: "nila-studio", cover: "poplin", line: "Light fabrics, easy shirts and flowing dresses." },
+  { name: "Still Form", slug: "still-form", cover: "chore", line: "Workwear, soft knits and relaxed proportions." },
+];
+
+export const products = [
   {
     image: "leather",
     name: "Leather Bomber",
+    brand: "Alder Row",
+    category: "Women",
+    type: "Jackets",
     color: "Oxblood",
+    swatch: "#5d201d",
     price: 8990,
     quote: ["Wear what", "moves you."],
+    description: "Oversized leather with a high collar and dropped shoulders.",
+    care: "Specialist leather cleaning only.",
   },
   {
     image: "knit",
     name: "Cable Knit Sweater",
+    brand: "Still Form",
+    category: "Men",
+    type: "Knitwear",
     color: "Ivory",
+    swatch: "#f3e5cd",
     price: 3990,
+    sizes: sizes.slice(1),
     quote: ["Find your", "softer side."],
+    description: "A soft wool blend with a chunky cable stitch and a relaxed fit.",
+    care: "Hand wash cold and dry flat.",
   },
   {
     image: "dress",
     name: "Chiffon Dress",
+    brand: "Nila Studio",
+    category: "Women",
+    type: "Dresses",
+    gsm: 75,
     color: "Poppy",
+    swatch: "#bd101b",
     price: 5490,
     quote: ["Leave a little", "to the wind."],
+    description: "A flowing, lined chiffon dress with a draped neckline.",
+    care: "Dry clean only.",
   },
-];
-export const money = (price) => "₹" + price.toLocaleString("en-IN");
-
-const edit = [
-  { image: "linen", name: "Linen Shirt", price: 2990, color: "Sage", panel: 0 },
+  {
+    image: "linen",
+    name: "Linen Shirt",
+    brand: "Nila Studio",
+    category: "Men",
+    type: "Shirts",
+    price: 2990,
+    color: "Sage",
+    swatch: "#85865e",
+    gsm: 160,
+    panel: 0,
+    description: "An airy linen button-up with a straight hem.",
+    care: "Cold wash with similar colours.",
+  },
   {
     image: "crescent",
     name: "Crescent Bag",
+    brand: "Alder Row",
+    category: "Accessories",
+    type: "Bags",
     price: 4490,
     color: "Espresso",
+    swatch: "#522e1f",
     panel: 1,
+    sizes: ["One size"],
+    description: "A curved leather shoulder bag with a zip closure and brass hardware.",
+    care: "Wipe with a dry cloth.",
   },
   {
     image: "blazer",
     name: "Relaxed Blazer",
+    brand: "Alder Row",
+    category: "Women",
+    type: "Blazers",
+    gsm: 230,
     price: 6490,
     color: "Sand",
+    swatch: "#d8bc96",
     panel: 2,
+    description: "A single-breasted linen blend with a loose, tailored fit.",
+    care: "Dry clean only.",
   },
-];
-const details = [
-  [
-    "Women",
-    "Oversized leather with a high collar and dropped shoulders.",
-    "Specialist leather cleaning only.",
-  ],
-  [
-    "Men",
-    "A soft wool blend with a chunky cable stitch and a relaxed fit.",
-    "Hand wash cold and dry flat.",
-  ],
-  [
-    "Women",
-    "A flowing, lined chiffon dress with a draped neckline.",
-    "Dry clean only.",
-  ],
-  [
-    "Men",
-    "An airy linen button-up with a straight hem.",
-    "Cold wash with similar colours.",
-  ],
-  [
-    "Accessories",
-    "A curved leather shoulder bag with a zip closure and brass hardware.",
-    "Wipe with a dry cloth.",
-  ],
-  [
-    "Women",
-    "A single-breasted linen blend with a loose, tailored fit.",
-    "Dry clean only.",
-  ],
-];
-export const sizes = ["XS", "S", "M", "L", "XL"];
-export const products = [...looks, ...edit].map((p, i) => ({
-  ...p,
-  category: details[i][0],
-  description: details[i][1],
-  care: details[i][2],
-  sizes: i === 4 ? ["One size"] : i === 1 ? sizes.slice(1) : sizes,
-}));
+  {
+    image: "trousers",
+    name: "Pleated Trousers",
+    brand: "Still Form",
+    category: "Unisex",
+    type: "Bottoms",
+    price: 4190,
+    color: "Charcoal",
+    swatch: "#454344",
+    gsm: 280,
+    paired: true,
+    description: "A wide leg in cotton twill, with a deep pleat and slanted side pockets.",
+    care: "Wash inside out with dark colours. Line dry in the shade.",
+  },
+  {
+    image: "poplin",
+    name: "Poplin Shirt",
+    brand: "Nila Studio",
+    category: "Women",
+    type: "Shirts",
+    price: 3290,
+    color: "White",
+    swatch: "#fff",
+    gsm: 120,
+    paired: true,
+    description: "Crisp cotton poplin with a curved hem, wide cuffs and a deep back pleat.",
+    care: "Machine wash cold. Press on the reverse while slightly damp.",
+  },
+  {
+    image: "chore",
+    name: "Chore Jacket",
+    brand: "Still Form",
+    category: "Men",
+    type: "Jackets",
+    price: 5790,
+    color: "Indigo",
+    swatch: "#1e3253",
+    gsm: 320,
+    paired: true,
+    description: "A boxy cotton canvas jacket with a pointed collar and three patch pockets.",
+    care: "Wash separately in cold water and line dry inside out.",
+  },
+].map((product) => ({ sizes, ...product }));
+
+export const looks = products.filter((p) => p.quote);
 export const find = (id) => products.find((p) => p.image === id);
+export const brandPath = (name) => "/brands/" + brands.find((b) => b.name === name).slug;
+
 export const pages = {
   collection: "Collection",
   search: "Collection",
-  wishlist: "Wishlist",
-  bag: "Shopping bag",
+  bag: "Shopping Cart",
   checkout: "Checkout",
-  account: "My account",
+  account: "My Account",
   orders: "Orders & returns",
   help: "Customer care",
   privacy: "Privacy",
   terms: "Terms",
+  brands: "Brands",
+  about: "About",
 };
 
 export const sections = [
   { label: "Shop all", href: "/collection" },
-  ...["Women", "Men", "Accessories"].map((label) => ({
-    label,
-    href: "/collection/" + label.toLowerCase(),
-  })),
+  { label: "Men", href: "/collection/men" },
+  { label: "Women", href: "/collection/women" },
+  { label: "Accessories", href: "/collection/accessories" },
+  { label: "Brands", href: "/brands" },
+  { label: "About", href: "/about" },
 ];
 
 export function categoryFor(pathname) {
-  return sections.slice(1).find((entry) => entry.href === pathname)?.label;
+  return sections.find((entry) => entry.href === pathname && pathname.startsWith("/collection/"))?.label;
 }

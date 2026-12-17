@@ -5,10 +5,9 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { money } from "./catalog";
 import { Photo } from "./photo";
-import { Save } from "./purchase";
 import { useStore } from "./store";
 
-function Card({ product }) {
+function Card({ product, showBrand = true }) {
   const { setPanel } = useStore();
   return (
     <article className="card">
@@ -17,10 +16,9 @@ function Card({ product }) {
         <div className="caption">
           <strong>{product.name}</strong>
           <span className="price">{money(product.price)}</span>
-          <span className="tone">{product.color}</span>
+          <span className="tone">{showBrand && product.brand + " · "}{product.color}</span>
         </div>
       </Link>
-      <Save p={product} />
       <button
         className="quick" title="Quick add"
         aria-label={"Quick add " + product.name} aria-haspopup="dialog"
@@ -83,7 +81,7 @@ function useMouseDrag(track) {
   };
 }
 
-export function Rail({ title, items, shopAll = false, compact = false }) {
+export function Rail({ title, items, shopAll = false, compact = false, showBrand = true }) {
   const id = useId();
   const track = useRef(null);
   const mouse = useMouseDrag(track);
@@ -145,7 +143,7 @@ export function Rail({ title, items, shopAll = false, compact = false }) {
           step(event.key === "ArrowRight" ? 1 : -1);
         }}
       >
-        {items.map((p) => <Card product={p} key={p.image} />)}
+        {items.map((p) => <Card product={p} key={p.image} showBrand={showBrand} />)}
       </div>
     </section>
   );

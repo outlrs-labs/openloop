@@ -1,4 +1,6 @@
 import { products, pages, find, sections, categoryFor } from "../catalog";
+import { listings, listingFor } from "../discovery";
+import { About, BrandDirectory } from "../editorial";
 import Shop from "../shop";
 
 export const dynamicParams = false;
@@ -6,7 +8,8 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [
     ...Object.keys(pages).map((page) => ({ path: [page] })),
-    ...sections.slice(1).map(({ href }) => ({ path: href.slice(1).split("/") })),
+    ...sections.filter(({ href }) => categoryFor(href)).map(({ href }) => ({ path: href.slice(1).split("/") })),
+    ...listings.map(({ href }) => ({ path: href.slice(1).split("/") })),
     ...products.map((p) => ({ path: ["product", p.image] })),
   ];
 }
@@ -14,12 +17,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { path } = await params;
   const [page, id] = path;
-  const title = page === "product" ? find(id).name : categoryFor("/" + path.join("/")) || pages[page];
-  return { title: title + " — OpenLoop" };
+  const route = "/" + path.join("/");
+  const listing = listingFor(route);
+  const title = page === "product" ? find(id).name
+    : listing ? [listing.department, listing.label].filter(Boolean).join(" / ")
+    : categoryFor(route) || pages[page];
+  return { title: title + " — openloop" };
 }
 
 export default async function Page({ params }) {
   const { path } = await params;
   const [page, id] = path;
-  return <Shop key={path.join("/")} page={page} id={id} category={categoryFor("/" + path.join("/"))} />;
+  if (page === "about") return <About />;
+  if (page === "brands" && !id) return <BrandDirectory />;
+  const route = "/" + path.join("/");
+  return <Shop key={route} page={page} id={id} category={categoryFor(route)} listing={listingFor(route)} />;
 }

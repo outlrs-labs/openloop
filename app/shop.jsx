@@ -2,26 +2,49 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LayoutGrid, Columns3, ZoomIn, ZoomOut } from "lucide-react";
+import { LayoutGrid, Columns3, Plus, ArrowUpRight } from "lucide-react";
 import { useStore } from "./store";
-import { find, products, pages, sizes, money } from "./catalog";
+import { find, products, pages, sizes, money, brandPath } from "./catalog";
 import { listProducts } from "./commerce.mjs";
 import { Account, Checkout, Orders, Info } from "./service";
+import { Gallery } from "./gallery";
 import { Photo } from "./photo";
 import { Rail, Grid } from "./rail";
-import { Bag, Empty, Purchase } from "./purchase";
+import { Bag, Purchase } from "./purchase";
 
-function Listing({ page, category }) {
-  const { wishlist } = useStore();
+function SinglePiece({ product }) {
+  const { setPanel } = useStore();
+  const href = "/product/" + product.image;
+  return (
+    <article className="card singlePiece">
+      <Link className="cardLink" href={href} aria-label={"View " + product.name}>
+        <Photo p={product} variant="detail" />
+      </Link>
+      <div>
+        <Link className="eyebrow" href={brandPath(product.brand)}>{product.brand}</Link>
+        <h2><Link href={href}>{product.name}</Link></h2>
+        <span className="price">{money(product.price)} · {product.color}</span>
+        <p>{product.description}</p>
+        <div className="pieceActions">
+          <Link className="solid" href={href}>View product <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <button className="underline" aria-haspopup="dialog" aria-label={"Quick add " + product.name}
+            onClick={() => setPanel({ view: "quick", product })}>Quick add <Plus size={16} /></button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Listing({ category, source = products }) {
   const [sort, order] = useState("");
   const [size, select] = useState("");
-  const [rail, setRail] = useState(page !== "wishlist");
-  const source = page === "wishlist"
-    ? products.filter((p) => wishlist.includes(p.image))
-    : products;
-  const items = listProducts(source, { category, size, sort });
+  const [rail, setRail] = useState(false);
+  const selection = category ? listProducts(source, { category }) : source;
+  // A single-piece category needs no sort or layout switch. Keep the filters
+  // available when a larger selection has been narrowed by the shopper.
+  if (selection.length === 1) return <SinglePiece product={selection[0]} />;
+  const items = listProducts(selection, { size, sort });
 
-  if (!source.length) return <Empty>Your wishlist is empty</Empty>;
   return (
     <>
       <div className="filters">
@@ -54,64 +77,54 @@ function Listing({ page, category }) {
   );
 }
 
-function ProductPhoto({ p }) {
-  const [zoom, setZoom] = useState(false);
-
-  function position(event) {
-    const frame = event.currentTarget;
-    const rect = frame.getBoundingClientRect();
-    const keyboard = event.type === "click" && event.detail === 0;
-    const x = keyboard ? 50 : (event.clientX - rect.left) * 100 / rect.width;
-    const y = keyboard ? 50 : (event.clientY - rect.top) * 100 / rect.height;
-    frame.parentElement.style.setProperty("--origin", x + "% " + y + "%");
-  }
-
-  return (
-    <div className="productPhoto" data-zoom={zoom}>
-      <Photo p={p} variant="detail" />
-      <button
-        aria-label="Zoom product photo" aria-pressed={zoom}
-        onClick={(event) => { if (!zoom) position(event); setZoom(!zoom); }}
-        onPointerMove={(event) => { if (zoom && event.pointerType === "mouse") position(event); }}
-        onKeyDown={(event) => { if (event.key === "Escape") setZoom(false); }}
-      >
-        <span>{zoom ? <ZoomOut size={20} /> : <ZoomIn size={20} />}</span>
-      </button>
-    </div>
-  );
-}
-
 function Product({ p }) {
   return (
     <>
-      <Link className="back" href="/collection">← Collection</Link>
-      <div className="pair product">
-        <ProductPhoto p={p} />
+      <div className="product">
+        <div className="productVisual">
+          <Gallery p={p} />
+        </div>
         <div className="productInfo">
-          <div className="eyebrow">{p.category} / {p.color}</div>
+          <div className="productPath">
+            <Link href="/collection">Collection</Link><span>/</span>
+            {p.category !== "Unisex" && (
+              <><Link href={"/collection/" + p.category.toLowerCase()}>{p.category}</Link><span>/</span></>
+            )}
+            <Link href={brandPath(p.brand)}>{p.brand}</Link>
+          </div>
+          <Link className="mobileLabel" href={brandPath(p.brand)}>{p.brand}</Link>
           <h1>{p.name}</h1>
-          <strong className="price">{money(p.price)}</strong>
+          <div className="productMeta">
+            <span className="price">{money(p.price)}</span>
+            <span className="shade"><i style={{ background: p.swatch }} />{p.color}</span>
+          </div>
           <p>{p.description}</p>
           <Purchase p={p} />
           <details>
-            <summary>Care instructions</summary>
+            <summary>Care instructions<Plus size={18} /></summary>
             {p.care}
           </details>
           <details>
-            <summary>Delivery & returns</summary>
+            <summary>Delivery &amp; returns<Plus size={18} /></summary>
             Express delivery takes 1–2 days for ₹199. Request a return from your orders after delivery.{" "}
-            <Link href="/help">View sample policies →</Link>
+            <Link href="/help">View sample policies</Link>
           </details>
         </div>
       </div>
-      <Rail title="More to explore" items={products.filter((other) => other !== p)} shopAll />
+      <section className="recommendations" aria-label="More to explore">
+        <div className="railTop">
+          <h2>More to explore</h2>
+          <Link className="underline" href="/collection">Shop all</Link>
+        </div>
+        <Grid items={products.filter((other) => other !== p)} />
+      </section>
     </>
   );
 }
 
-export default function Shop({ page, id, category }) {
+export default function Shop({ page, id, category, listing }) {
   const { ready } = useStore();
-  const personal = ["account", "orders", "checkout", "bag", "wishlist"].includes(page);
+  const personal = ["account", "orders", "checkout", "bag"].includes(page);
   const content = {
     product: <Product p={find(id)} />,
     bag: <Bag />,
@@ -122,10 +135,16 @@ export default function Shop({ page, id, category }) {
 
   return (
     <div className={"wrap route-" + page}>
-      {page !== "product" && <h1>{category || pages[page]}</h1>}
+      {listing && (
+        <Link className="listingParent" href={listing.department ? "/collection/" + listing.department.toLowerCase()
+          : page === "brands" ? "/brands" : "/collection"}>
+          ← {listing.department || (page === "brands" ? "Brands" : "Shop all")}
+        </Link>
+      )}
+      {page !== "product" && <h1>{listing?.label || category || pages[page]}</h1>}
       {personal && !ready ? <p role="status">Loading…</p> : (
-        content[page] || (["collection", "search", "wishlist"].includes(page)
-          ? <Listing page={page} category={category} />
+        content[page] || (listing || ["collection", "search"].includes(page)
+          ? <Listing category={category} source={listing?.items} />
           : <Info page={page} />)
       )}
     </div>

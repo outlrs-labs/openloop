@@ -115,9 +115,6 @@ export function Account() {
         <Link className="link" href="/orders">
           Orders & returns →
         </Link>
-        <Link className="link" href="/wishlist">
-          Wishlist →
-        </Link>
         <Link className="link" href="/help">
           Customer care →
         </Link>
@@ -147,7 +144,7 @@ export function Checkout() {
         </Link>
       </div>
     );
-  if (!bag.length) return <Empty>Your bag is empty</Empty>;
+  if (!bag.length) return <Empty>Your cart is empty</Empty>;
   return (
     <div className="pair">
       <form
@@ -330,13 +327,13 @@ export function Info({ page }) {
     return (
       <div className="narrow">
         <p>
-          This preview stores the bag, wishlist, demo orders and any saved
-          delivery profile in this browser. Clear the profile in My account or
+          This preview stores the cart, demo orders and any saved
+          delivery profile in this browser. Clear the profile in My Account or
           remove this site's browser data to reset everything.
         </p>
         <p>
           Use fictional data. Guest checkout details stay in memory unless saved
-          through My account.
+          through My Account.
         </p>
       </div>
     );
@@ -344,7 +341,7 @@ export function Info({ page }) {
     return (
       <div className="narrow">
         <p>
-          This is a storefront prototype. Images, sizes, offers, prices and
+          This is a storefront prototype. Images, sizes, fabric weights, offers, prices and
           delivery times are illustrative. Demo orders do not create a purchase,
           payment, shipment or refund.
         </p>
@@ -363,13 +360,14 @@ export function Info({ page }) {
         or request a full return after simulated delivery in Orders & returns.
       </details>
       <details>
-        <summary>How do I choose a size?</summary>Open the size guide on a
-        clothing page and compare your chest measurement with the listed ranges.
+        <summary>How do I choose a size?</summary>On a clothing page, choose
+        <strong> Select size</strong>, then open the <strong>Size guide</strong> to
+        compare your chest or waist measurement with the listed ranges.
       </details>
       <details>
         <summary>How can I get help?</summary>Live support is unavailable in the
         preview. Check your saved contact details in{" "}
-        <Link href="/account">My account</Link> and your order number in{" "}
+        <Link href="/account">My Account</Link> and your order number in{" "}
         <Link href="/orders">Orders & returns</Link>.
       </details>
     </div>

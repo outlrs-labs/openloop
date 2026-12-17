@@ -1,0 +1,231 @@
+/* Product detail */
+.wrap.route-product { padding-top: clamp(24px, min(3vw, 6svh), 56px); }
+.product {
+  --thumb: clamp(52px, min(5vw, 11svh), 90px);
+  --photoGap: clamp(12px, 1.4vw, 28px);
+  --photoWidth: min(41vw, max(340px, calc((100svh - var(--bar) - 112px) * .75)), 740px);
+  display: grid;
+  grid-template-columns: auto minmax(0, min(34vw, 480px));
+  align-items: start;
+  justify-content: center;
+  gap: clamp(36px, 7vw, 124px);
+  margin-bottom: clamp(32px, 5vw, 96px);
+}
+.productVisual {
+  position: sticky;
+  top: calc(var(--bar) + 24px);
+  min-width: 0;
+}
+.productInfo { padding-top: 4px; }
+.productPath, .productMeta, .shade { display: flex; align-items: center; }
+.mobileLabel { display: none; }
+.productPath { font-size: 12px; color: var(--muted); gap: 10px; }
+.productPath a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.productInfo h1 {
+  font-size: clamp(23px, 2.15vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  margin: 16px 0 12px;
+}
+.productMeta { gap: 18px; }
+.productMeta .price { font-size: 18px; font-weight: 550; }
+.shade { gap: 8px; font-size: 13px; color: var(--muted); }
+.shade i { width: 14px; height: 14px; border: 1px solid #0001; border-radius: 50%; }
+.productInfo > p { margin: 22px 0 26px; font-size: 15px; }
+.productInfo > details { padding-block: 0; font-size: 14px; }
+.productInfo > details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 550;
+  padding-block: 16px;
+  margin: 0;
+  list-style: none;
+}
+.productInfo summary::-webkit-details-marker { display: none; }
+.productInfo > details[open] { padding-bottom: 18px; }
+.productInfo > details svg { transition: transform .2s ease; }
+.productInfo > details[open] svg { transform: rotate(45deg); }
+.photoToolbar {
+  margin: 8px 0 0 calc(var(--thumb) + var(--photoGap));
+  display: flex;
+  justify-content: center;
+}
+
+/* Thumbnails and main photograph */
+.galleryFrames {
+  display: grid;
+  grid-template-columns: var(--thumb) var(--photoWidth);
+  gap: var(--photoGap);
+  user-select: none;
+}
+.thumbnails { display: flex; flex-direction: column; gap: 12px; }
+.thumbnails button, .mainPhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #ece9e6;
+}
+.thumbnails button[aria-pressed=true] { outline: 1px solid currentColor; outline-offset: 3px; }
+.thumbnails button:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.thumbnails button:hover { outline: 1px solid var(--ink); }
+.photoClip, .studioPanel, .slide, .magnify, .gallery .art, .photoSurface {
+  position: absolute;
+  inset: 0;
+}
+.photoClip, .mainPhoto { overflow: hidden; }
+.gallery .art { aspect-ratio: auto; background: transparent; }
+.photoSurface {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.photoSurface:focus-visible { outline-offset: -4px; }
+/* Release vertical scrolling at the ends. Pan directions refer to the page,
+   which moves opposite the finger. Horizontal swipes wrap in either direction. */
+.mainPhoto .photoSurface[data-index="0"] { touch-action: pan-up pinch-zoom; }
+.mainPhoto .photoSurface[data-index="3"] { touch-action: pan-down pinch-zoom; }
+.slide { pointer-events: none; animation: changePhoto .24s ease-out; }
+@keyframes changePhoto { from { opacity: .6; transform: translateX(8px); } }
+.zoomHint, .zoomToggle, .lightbox .photoControls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.zoomHint {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  opacity: .9;
+  width: 38px;
+  height: 38px;
+}
+.photoControls { display: flex; align-items: center; }
+.photoControls button { width: 44px; border-radius: 50%; }
+.photoControls button:hover, .zoomToggle:hover { background: var(--soft); }
+.imageCount {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-inline: 3px;
+}
+
+/* Fullscreen gallery stays open and maintains magnification between views. */
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox {
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: white;
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox .photoSurface { touch-action: none; }
+.lightbox .slide {
+  --image-ratio: .75;
+  width: min(100vw, (100dvh - 160px) * var(--image-ratio));
+  aspect-ratio: var(--image-ratio);
+  margin: auto;
+}
+.lightbox .photoSurface[data-zoom=true] { cursor: zoom-out; }
+.magnify { transition: transform .2s ease-out; }
+.lightbox .photoSurface:active .magnify { transition: none; }
+.lightbox .photoControls {
+  position: absolute;
+  gap: 12px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+}
+.lightbox .photoControls button, .zoomToggle { box-shadow: 0 2px 14px #221e1a28; }
+.lightbox .photoControls .closePhoto { width: 54px; height: 54px; }
+.lightbox .photoControls button:hover { color: var(--accent); }
+.lightbox .imageCount {
+  position: fixed;
+  top: max(27px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: #fff;
+  border-radius: 30px;
+}
+.zoomToggle { position: absolute; right: 24px; top: max(env(safe-area-inset-top), 24px); }
+@media (max-height: 550px) and (orientation: landscape) {
+  .lightbox .slide { width: min(100vw - 164px, 96dvh * var(--image-ratio)); }
+  .lightbox .photoControls { flex-direction: column; left: 12px; bottom: 50%; transform: translateY(50%); }
+  .lightbox .imageCount { position: static; transform: none; order: -1; padding: 0; }
+  .lightbox .photoControls button:first-child { order: 0; }
+  .lightbox .photoControls .closePhoto { order: 2; }
+}
+@media (max-width: 960px) {
+  .product { gap: 4.5vw; grid-template-columns: auto minmax(0, 38vw); }
+  .productInfo > p { margin: 16px 0 20px; font-size: 14px; }
+  .productInfo h1 { margin: 12px 0 8px; }
+  .productInfo { padding-top: 0; }
+}
+@media (max-width: 767px) {
+  .wrap.route-product { padding-top: 16px; }
+  .product {
+    --thumb: clamp(44px, 12vw, 54px);
+    --photoGap: 12px;
+    --photoWidth: minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(100%, max(320px, 45svh)));
+    gap: 12px;
+  }
+  .productVisual { position: static; }
+  .thumbnails { gap: 10px; }
+  .photoToolbar { margin-top: 4px; }
+  .productPath { display: none; }
+  .mobileLabel { display: inline-block; margin-bottom: 4px; }
+  .productInfo h1 { margin: 0 0 6px; }
+  .productInfo > p { margin-block: 10px 16px; }
+  .productMeta .price { font-size: 16px; }
+  .zoomHint { right: 10px; top: 10px; }
+  .zoomToggle { right: 16px; }
+}
+@media (max-height: 680px) and (max-width: 767px) {
+  .wrap.route-product { padding-top: 12px; }
+  .product { gap: 6px; }
+  .productInfo h1 { font-size: 21px; }
+  .productInfo > p { margin-block: 6px 12px; }
+}
+@media (min-width: 568px) and (max-width: 960px) and (max-height: 535px) {
+  .wrap.route-product { padding-top: 12px; }
+  .product {
+    --thumb: clamp(34px, 10svh, 52px);
+    --photoGap: 10px;
+    --photoWidth: clamp(158px, 75svh - 90px, 36vw);
+    grid-template-columns: auto minmax(0, min(44vw, 390px));
+    gap: 4vw;
+  }
+  .productVisual { position: sticky; top: calc(var(--bar) + 12px); }
+  .thumbnails { gap: 7px; }
+  .photoToolbar { margin-top: 4px; }
+  .productPath { display: none; }
+  .mobileLabel { display: inline-block; margin-bottom: 4px; }
+  .productInfo h1 { font-size: 21px; margin: 0 0 6px; }
+  .productInfo > p { margin-block: 6px 12px; }
+  .zoomHint { right: 8px; top: 8px; }
+  .options button { font-size: 13px; padding-inline: 8px; gap: 4px; }
+}
+@media (min-width: 961px) and (max-height: 680px) {
+  .wrap.route-product { padding-top: 20px; }
+  .product {
+    --thumb: clamp(44px, 9svh, 56px);
+    --photoWidth: clamp(255px, 75svh - 138px, 365px);
+  }
+}

@@ -2,15 +2,15 @@ import { Store } from "./store";
 import { Header, StoreFooter } from "./navigation";
 import { CartPanel } from "./purchase";
 import "@fontsource-variable/manrope";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
+import "./menu.css";
 import "./shop.css";
 import "./purchase.css";
+import "./product.css";
 
 export const metadata = {
-  title: "OpenLoop — The Collection",
-  description: "Explore the OpenLoop fashion edit.",
+  title: "openloop — The Collection",
+  description: "Explore the openloop fashion edit.",
 };
 
 export default function Layout({ children }) {
